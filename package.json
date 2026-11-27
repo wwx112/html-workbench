@@ -1,0 +1,14 @@
+{
+  "name": "local-html-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "parse5": "^8.0.0",
+    "prismjs": "^1.30.0"
+  }
+}

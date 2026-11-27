@@ -1,0 +1,8 @@
+node_modules/
+UI设计/
+design-qa.md
+.env
+.env.*
+*.dpapi
+*.log
+*.tmp
