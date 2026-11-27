@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="editor-token" content="__APP_TOKEN__">
+  <title>HTML 工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <script defer data-manual src="/vendor/prism.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1><span class="brand-icon"><img class="icon" src="/icons/code.svg" alt=""></span>HTML 工作台</h1>
+    <div class="file-tools">
+      <button type="button" data-open-dialog><img class="icon" src="/icons/folder-open.svg" alt="">打开 HTML</button>
+      <div id="file-tab" hidden><img class="icon" src="/icons/file-html.svg" alt=""><span id="filename"></span><span id="dirty-indicator" hidden>未保存</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="history"><button id="undo" class="icon-button" aria-label="撤销" title="撤销"><img class="icon" src="/icons/arrow-counter-clockwise.svg" alt=""></button><button id="redo" class="icon-button" aria-label="重做" title="重做"><img class="icon" src="/icons/arrow-clockwise.svg" alt=""></button></div>
+      <button id="ai-open"><img class="icon" src="/icons/sparkle.svg" alt="">AI 修改</button>
+      <button id="copy"><img class="icon" src="/icons/download-simple.svg" alt="">下载副本</button>
+      <button id="save" class="primary" title="Ctrl+S"><img class="icon" src="/icons/floppy-disk.svg" alt="">保存原文件</button>
+      <button id="settings-open" type="button" class="icon-button" aria-label="设置" title="设置"><img class="icon" src="/icons/gear.svg" alt=""></button>
+    </div>
+  </header>
+  <main>
+    <section id="code-panel" class="code" aria-label="源代码">
+      <div class="section code-heading"><span>源码（HTML）</span></div>
+      <div id="editor">
+        <pre id="line-numbers" aria-hidden="true"></pre>
+        <div class="editor-content">
+          <pre id="source-highlight" aria-hidden="true"></pre>
+          <textarea id="source" aria-label="源代码编辑器" wrap="off" spellcheck="false" placeholder="打开 HTML 文件开始编辑" disabled></textarea>
+        </div>
+      </div>
+    </section>
+    <div class="code-divider">
+      <button id="layout" type="button" aria-controls="code-panel" aria-expanded="true" aria-label="折叠源码" title="折叠源码"><img class="icon" src="/icons/caret-left.svg" alt=""></button>
+    </div>
+    <section class="preview" aria-label="实时预览">
+      <div class="section preview-toolbar">
+        <div class="segments" role="group" aria-label="预览模式">
+          <button type="button" data-mode="visual" aria-pressed="true"><img class="icon" src="/icons/cursor.svg" alt="">点选编辑</button>
+          <button type="button" data-mode="run" aria-pressed="false"><img class="icon" src="/icons/play.svg" alt="">运行预览</button>
+        </div>
+        <div class="devices" role="group" aria-label="设备尺寸">
+          <button class="icon-button" data-device="1280" type="button" aria-label="桌面预览" title="桌面 1280 px"><img class="icon" src="/icons/monitor.svg" alt=""></button>
+          <button class="icon-button" data-device="768" type="button" aria-label="平板预览" title="平板 768 px"><img class="icon" src="/icons/device-tablet.svg" alt=""></button>
+          <button class="icon-button" data-device="390" type="button" aria-label="手机预览" title="手机 390 px"><img class="icon" src="/icons/device-mobile.svg" alt=""></button>
+        </div>
+        <select id="device" aria-label="预览尺寸"><option value="">自适应</option><option value="390">手机 390 px</option><option value="768">平板 768 px</option><option value="1280">桌面 1280 px</option></select>
+      </div>
+      <div class="viewport">
+        <div id="preview-empty"><img src="/icons/file-code.svg" alt=""><h2>打开一个 HTML 文件</h2><div><button type="button" class="primary" data-open-dialog><img class="icon" src="/icons/folder-open.svg" alt="">打开 HTML</button><button type="button" class="text-action" id="paste-path">粘贴文件路径</button></div></div>
+        <iframe id="visual" title="可视化编辑" sandbox="allow-same-origin" hidden></iframe>
+        <iframe id="run" title="HTML 运行预览" sandbox="allow-scripts allow-same-origin allow-forms" hidden></iframe>
+      </div>
+    </section>
+    <aside class="inspector">
+      <div class="section">元素属性</div>
+      <div class="inspector-content">
+      <div id="selection"><code id="element-tag" hidden></code><span id="selection-text">在预览中点选元素，双击可编辑纯文本</span></div>
+      <div id="box-metrics" hidden></div>
+      <form id="properties" hidden>
+        <label id="text-field">文字<textarea id="text-value" rows="3"></textarea></label>
+        <label id="link-field">链接<input id="link-value"></label>
+        <label id="image-field">图片地址<input id="image-value"></label>
+        <details class="property-group" open>
+        <summary>样式（内联 CSS）</summary>
+        <div class="quick-style">
+          <label>文字色<input type="color" id="color"></label>
+          <label>背景色<input type="color" id="background"></label>
+          <label>字号<input type="number" id="size" min="1" max="999" placeholder="px"></label>
+          <label>内边距<input type="number" id="padding" min="0" max="999" placeholder="px"></label>
+          <label class="font-weight">字体粗细<select id="weight"><option value="">默认</option><option value="400">400（常规）</option><option value="500">500（中等）</option><option value="600">600（半粗）</option><option value="700">700（加粗）</option></select></label>
+        </div>
+        <details class="custom-style">
+          <summary>自定义 CSS</summary>
+          <label>内联 CSS<textarea id="style-value" rows="3" placeholder="例如 color: #123456;"></textarea></label>
+        </details>
+        </details>
+      </form>
+      <details id="structure" hidden>
+        <summary>插入与调整元素</summary>
+        <label>插入元素<select id="insert-kind"><option value="p">段落</option><option value="h2">标题</option><option value="div">区块</option><option value="button">按钮</option><option value="a">链接</option></select></label>
+        <div class="actions"><button id="insert">插在后面</button><button id="duplicate">复制元素</button><button id="remove">删除元素</button></div>
+        <div class="actions"><button id="previous">上移</button><button id="next">下移</button><button id="locate">定位源码</button></div>
+      </details>
+      <details id="layers" open hidden>
+        <summary>元素层级</summary>
+        <nav id="element-tree" aria-label="元素层级"></nav>
+      </details>
+      </div>
+      <div class="element-ai">
+        <button type="button" id="ai-element" disabled><img class="icon" src="/icons/sparkle.svg" alt="">AI 修改此元素</button>
+      </div>
+    </aside>
+  </main>
+  <dialog id="open-dialog" class="small-dialog" aria-labelledby="open-title">
+    <form id="path-form">
+      <header class="dialog-header"><h2 id="open-title">打开 HTML</h2><button class="icon-button" type="button" data-close-dialog aria-label="关闭打开文件弹窗"><img class="icon" src="/icons/x.svg" alt=""></button></header>
+      <label>HTML 文件路径<input id="path" aria-label="HTML 文件路径" placeholder="粘贴 .html 或 .htm 文件路径"></label>
+      <p id="open-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" id="pick"><img class="icon" src="/icons/folder-open.svg" alt="">选择文件</button><button type="button" data-close-dialog>取消</button><button id="open-path" class="primary">打开</button></div>
+    </form>
+  </dialog>
+  <dialog id="discard-dialog" class="small-dialog" aria-labelledby="discard-title">
+    <form method="dialog">
+      <header class="dialog-header"><h2 id="discard-title">有未保存的修改</h2><button class="icon-button" value="cancel" aria-label="关闭确认弹窗"><img class="icon" src="/icons/x.svg" alt=""></button></header>
+      <p>当前文件已有未保存的修改。是否放弃修改并打开其他文件？</p>
+      <div class="dialog-actions"><button value="cancel" autofocus>取消</button><button class="primary" value="discard">放弃修改</button></div>
+    </form>
+  </dialog>
+  <dialog id="ai-dialog" aria-labelledby="ai-title">
+    <form id="ai-form">
+      <header class="dialog-header"><h2 id="ai-title">DeepSeek 修改 HTML</h2><button type="button" class="icon-button" id="ai-close" aria-label="关闭"><img class="icon" src="/icons/x.svg" alt=""></button></header>
+      <div class="ai-options">
+        <label>修改范围<select id="ai-scope"><option value="element">当前点选元素</option><option value="selection">仅选中代码</option><option value="document">全文</option></select></label>
+        <label>模型<select id="ai-model"><option value="deepseek-flash">DeepSeek-V4.1-Flash-1017</option><option value="deepseek-v4-pro">DeepSeek V4 Pro</option></select></label>
+      </div>
+      <label>修改要求<textarea id="ai-instruction" required maxlength="16000" rows="3" placeholder="例如：把这段布局改成两列，手机上恢复单列。"></textarea></label>
+      <p id="ai-disclosure">点击「发送给 DeepSeek」会将所选范围的代码和修改要求发送至 DeepSeek。</p>
+      <p id="ai-status" role="status" hidden></p>
+      <div class="ai-review">
+        <label>发送的源码<textarea id="ai-original" rows="10" spellcheck="false" readonly></textarea></label>
+        <label>建议代码<textarea id="ai-result" rows="10" spellcheck="false" readonly></textarea></label>
+      </div>
+      <div class="dialog-actions"><button id="ai-settings" class="text-action" type="button">API 设置</button><button id="ai-generate" type="submit">发送给 DeepSeek</button><button class="primary" id="ai-apply" type="button" disabled>应用到源码</button></div>
+    </form>
+  </dialog>
+  <dialog id="settings-dialog" class="small-dialog" aria-labelledby="settings-title">
+    <form id="settings-form">
+      <header class="dialog-header"><h2 id="settings-title">设置</h2><button id="settings-close" class="icon-button" type="button" aria-label="关闭设置"><img class="icon" src="/icons/x.svg" alt=""></button></header>
+      <label>DeepSeek API Key<input id="settings-key" type="password" autocomplete="off" spellcheck="false" aria-describedby="settings-state" maxlength="512" placeholder="输入 DeepSeek API Key"></label>
+      <p id="settings-state" role="status"></p>
+      <p id="settings-feedback" role="status" hidden></p>
+      <div class="dialog-actions"><button id="settings-clear" type="button" hidden>清除本地 Key</button><button id="settings-save" class="primary" type="submit" disabled>保存设置</button></div>
+    </form>
+  </dialog>
+  <footer><span id="status" role="status">请选择 HTML 文件或粘贴文件路径</span><span id="preview-name"></span></footer>
+</body>
+</html>
